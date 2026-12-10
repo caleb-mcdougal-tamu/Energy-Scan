@@ -1,0 +1,4158 @@
+{
+ "version": "1.1.0",
+ "description": "Shared nameplate field spec for EnergyScan (AI + browser OCR). Originally shared with the EnergyLens app and the standalone Python OpenCV/Tesseract scraper; keep copies in step if you still use those.",
+ "settings": {
+  "min_confidence": 0.6,
+  "gap_factor": 3.0,
+  "max_text_len": 60,
+  "flag_missing": [
+   "manufacturer",
+   "model_number"
+  ],
+  "excluded_type_names": [
+   "Data Collection"
+  ],
+  "digit_confusions": {
+   "6": "0",
+   "8": "0",
+   "0": "8",
+   "5": "6",
+   "3": "8",
+   "9": "0",
+   "1": "7",
+   "7": "1"
+  }
+ },
+ "units_catalog": {
+  "power": [
+   "HP",
+   "kW",
+   "W",
+   "BHP"
+  ],
+  "flow": [
+   "GPM",
+   "USGPM",
+   "GPH",
+   "CFM",
+   "SCFM",
+   "ACFM",
+   "M3/H",
+   "M3/HR",
+   "L/S",
+   "L/MIN",
+   "LPM"
+  ],
+  "pressure": [
+   "PSIG",
+   "PSI",
+   "PSIA",
+   "BAR",
+   "KPA",
+   "MPA",
+   "IN WC",
+   "IN. W.C.",
+   "\"WC",
+   "W.C.",
+   "FT"
+  ],
+  "temp": [
+   "°F",
+   "F",
+   "°C",
+   "C"
+  ],
+  "heat": [
+   "BTUH",
+   "BTU/H",
+   "BTU/HR",
+   "MBH",
+   "MBTUH",
+   "KW",
+   "W",
+   "TONS",
+   "TON"
+  ],
+  "length": [
+   "IN",
+   "\"",
+   "MM",
+   "CM",
+   "FT",
+   "M"
+  ],
+  "mass": [
+   "LBS",
+   "LB",
+   "OZ",
+   "KG",
+   "LB-OZ"
+  ],
+  "volume": [
+   "GAL",
+   "GALS",
+   "GALLONS",
+   "US GAL",
+   "L",
+   "LITERS",
+   "CU FT",
+   "FT3"
+  ]
+ },
+ "common_fields": [
+  "manufacturer",
+  "model_number",
+  "serial_number",
+  "catalog_number",
+  "mfg_date",
+  "unit_type",
+  "equipment_tag"
+ ],
+ "fields": {
+  "manufacturer": {
+   "label": "Manufacturer",
+   "type": "text",
+   "labels": [
+    "MFG",
+    "MFR",
+    "MFGR",
+    "MANUFACTURER",
+    "MANUFACTURED BY",
+    "MFD BY",
+    "MFG BY",
+    "MADE BY",
+    "MAKER"
+   ],
+   "hint": "Company/brand that made the equipment (often the logo)"
+  },
+  "model_number": {
+   "label": "Model #",
+   "type": "code",
+   "labels": [
+    "MODEL NO",
+    "MODEL NUMBER",
+    "MODEL #",
+    "MODEL",
+    "MOD NO",
+    "MOD",
+    "M/N",
+    "MDL",
+    "MDL NO",
+    "MODELO",
+    "MODEL/TYPE",
+    "MOD #",
+    "MOD. #",
+    "UNIT MODEL NO",
+    "MODÈLE",
+    "MODELE",
+    "MODEL NO."
+   ],
+   "hint": "Model number exactly as printed",
+   "require_digit": true
+  },
+  "serial_number": {
+   "label": "Serial #",
+   "type": "code",
+   "labels": [
+    "SERIAL NO",
+    "SERIAL NUMBER",
+    "SERIAL #",
+    "SERIAL",
+    "SER NO",
+    "SER #",
+    "SER",
+    "S/N",
+    "SN",
+    "SERIE",
+    "UNIT SERIAL NO",
+    "NO. DE SERIE",
+    "NO DE SERIE",
+    "NO. DE SÉRIE",
+    "SER. #"
+   ],
+   "hint": "Serial number exactly as printed",
+   "require_digit": true
+  },
+  "catalog_number": {
+   "label": "Catalog / Part #",
+   "type": "code",
+   "labels": [
+    "CATALOG NO",
+    "CATALOG NUMBER",
+    "CATALOG #",
+    "CATALOG",
+    "CAT NO",
+    "CAT #",
+    "CAT",
+    "PART NO",
+    "PART #",
+    "P/N",
+    "SPEC NO",
+    "SPEC",
+    "ITEM NO",
+    "ITEM",
+    "ID NO",
+    "STYLE"
+   ],
+   "hint": "Catalog, part, spec, or item number",
+   "require_digit": true
+  },
+  "mfg_date": {
+   "label": "Mfg Date / Year",
+   "type": "text",
+   "labels": [
+    "MFG DATE",
+    "MFD DATE",
+    "DATE OF MFG",
+    "MANUFACTURE DATE",
+    "DATE CODE",
+    "DATE",
+    "YEAR BUILT",
+    "YEAR",
+    "YR BUILT",
+    "YR",
+    "MFD",
+    "DATE OF MANUFACTURE",
+    "DATE MFD",
+    "MFG. DATE"
+   ],
+   "hint": "Manufacture date, date code, or year built"
+  },
+  "unit_type": {
+   "label": "Type / Description",
+   "type": "text",
+   "labels": [
+    "TYPE",
+    "DESCRIPTION",
+    "DESC",
+    "UNIT TYPE",
+    "PRODUCT"
+   ],
+   "hint": "Equipment type or description printed on the plate (e.g., rotary screw compressor, packaged RTU, induction motor)"
+  },
+  "volts": {
+   "label": "Voltage",
+   "type": "number",
+   "labels": [
+    "VOLTS",
+    "VOLT",
+    "VOLTAGE",
+    "VAC",
+    "RATED VOLTAGE",
+    "INPUT VOLTAGE",
+    "INPUT VOLTS",
+    "LINE VOLTAGE",
+    "SUPPLY VOLTAGE",
+    "POWER SUPPLY",
+    "VOLTIOS",
+    "VOLTS AC",
+    "VOLTS-AC",
+    "VOLTAJE",
+    "TENSION"
+   ],
+   "suffix": [
+    "V",
+    "VAC",
+    "VOLTS"
+   ],
+   "range": [
+    6,
+    15000
+   ],
+   "hint": "Rated voltage(s), as printed, e.g. 208-230/460",
+   "standard": [
+    115,
+    120,
+    200,
+    208,
+    220,
+    230,
+    240,
+    277,
+    380,
+    400,
+    415,
+    440,
+    460,
+    480,
+    575,
+    600,
+    2300,
+    4160
+   ]
+  },
+  "phase": {
+   "label": "Phase",
+   "type": "number",
+   "labels": [
+    "PH",
+    "PHASE",
+    "PHASES",
+    "FASES",
+    "PH."
+   ],
+   "suffix": [
+    "PH",
+    "PHASE"
+   ],
+   "range": [
+    1,
+    3
+   ],
+   "hint": "1 or 3",
+   "standard": [
+    1,
+    3
+   ]
+  },
+  "hz": {
+   "label": "Hz",
+   "type": "number",
+   "labels": [
+    "HZ",
+    "HERTZ",
+    "CYCLES",
+    "CYC",
+    "FREQ",
+    "FREQUENCY",
+    "HERTZIOS"
+   ],
+   "suffix": [
+    "HZ",
+    "CYCLES"
+   ],
+   "range": [
+    25,
+    400
+   ],
+   "hint": "Frequency",
+   "standard": [
+    50,
+    60
+   ]
+  },
+  "fla": {
+   "label": "FLA / Rated Amps",
+   "type": "number",
+   "labels": [
+    "FLA",
+    "FL AMPS",
+    "F.L. AMPS",
+    "FULL LOAD AMPS",
+    "AMPS",
+    "AMP",
+    "AMPERES",
+    "RATED AMPS",
+    "RATED CURRENT",
+    "INPUT AMPS",
+    "INPUT CURRENT",
+    "CURRENT",
+    "LINE AMPS",
+    "AMPERIOS",
+    "AMPERE",
+    "F.L.A"
+   ],
+   "suffix": [
+    "AMPS",
+    "AMP",
+    "FLA"
+   ],
+   "range": [
+    0.01,
+    20000
+   ],
+   "hint": "Full-load or rated amps"
+  },
+  "sf_amps": {
+   "label": "Service Factor Amps",
+   "type": "number",
+   "labels": [
+    "SF AMPS",
+    "SFA",
+    "S.F.A",
+    "SF A",
+    "S.F. AMPS",
+    "SERVICE FACTOR AMPS"
+   ],
+   "range": [
+    0.01,
+    20000
+   ]
+  },
+  "lra": {
+   "label": "LRA",
+   "type": "number",
+   "labels": [
+    "LRA",
+    "L.R.A",
+    "LR AMPS",
+    "LOCKED ROTOR AMPS",
+    "COMP LRA",
+    "COMPRESSOR LRA"
+   ],
+   "range": [
+    0.1,
+    100000
+   ],
+   "hint": "Locked rotor amps",
+   "suffix": [
+    "LRA",
+    "LRAY"
+   ]
+  },
+  "rla": {
+   "label": "Compressor RLA",
+   "type": "number",
+   "labels": [
+    "RLA",
+    "R.L.A",
+    "RATED LOAD AMPS",
+    "COMP RLA",
+    "COMPRESSOR RLA",
+    "COMPR RLA"
+   ],
+   "range": [
+    0.1,
+    20000
+   ],
+   "hint": "Compressor rated-load amps (list each compressor if several, e.g. 15.6/15.6)",
+   "suffix": [
+    "RLA"
+   ]
+  },
+  "mca": {
+   "label": "MCA",
+   "type": "number",
+   "labels": [
+    "MCA",
+    "MIN CIRCUIT AMPACITY",
+    "MINIMUM CIRCUIT AMPACITY",
+    "MIN CKT AMPS",
+    "MIN CKT AMPACITY",
+    "MIN SUPPLY CIRCUIT AMPACITY",
+    "MIN. CIRCUIT AMPACITY",
+    "MINIMUM CIRCUIT AMPS",
+    "MIN CIRCUIT AMPS",
+    "MIN. CKT AMPS"
+   ],
+   "range": [
+    0.1,
+    20000
+   ],
+   "hint": "Minimum circuit ampacity",
+   "suffix": []
+  },
+  "mocp": {
+   "label": "MOCP / Max Fuse",
+   "type": "number",
+   "labels": [
+    "MOCP",
+    "MOP",
+    "MAX OVERCURRENT",
+    "MAX OVERCURRENT PROTECTION",
+    "MAXIMUM OVERCURRENT PROTECTION",
+    "MAX FUSE",
+    "MAX FUSE SIZE",
+    "MAX BREAKER",
+    "MAX FUSE/BREAKER",
+    "MAX FUSE OR BREAKER",
+    "MFS",
+    "MAX CKT BKR",
+    "MAXIMUM OVERCURRENT PROTECTIVE DEVICE",
+    "MAX OVERCURRENT PROTECTIVE DEVICE",
+    "MAX OVERCURRENT PROTECTION DEVICE",
+    "MAX FUSE OR HACR BREAKER",
+    "MAX. FUSE"
+   ],
+   "range": [
+    1,
+    20000
+   ],
+   "hint": "Max overcurrent protection / max fuse or breaker"
+  },
+  "kw_input": {
+   "label": "Input Power",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "kW",
+    "W",
+    "KVA"
+   ],
+   "labels": [
+    "KW INPUT",
+    "INPUT KW",
+    "INPUT POWER",
+    "POWER INPUT",
+    "POWER CONSUMPTION",
+    "WATTS INPUT",
+    "RATED INPUT",
+    "INPUT WATTS",
+    "KW",
+    "NAMEPLATE KW",
+    "NAMEPLATE NMKW",
+    "NMKW",
+    "RATED KW"
+   ],
+   "hint": "Electrical input power"
+  },
+  "kva": {
+   "label": "kVA",
+   "type": "number",
+   "labels": [
+    "KVA",
+    "K.V.A"
+   ],
+   "suffix": [
+    "KVA"
+   ],
+   "range": [
+    0.01,
+    100000
+   ]
+  },
+  "power_factor": {
+   "label": "Power Factor",
+   "type": "number",
+   "labels": [
+    "PF",
+    "P.F",
+    "POWER FACTOR",
+    "PWR FACTOR",
+    "PWR FACT",
+    "COS PHI",
+    "COS",
+    "NOM PF",
+    "NOM. P.F",
+    "NOM P.F",
+    "NOMINAL PF",
+    "NOMINAL POWER FACTOR"
+   ],
+   "range": [
+    0.1,
+    100
+   ]
+  },
+  "control_voltage": {
+   "label": "Control Voltage",
+   "type": "number",
+   "labels": [
+    "CONTROL VOLTAGE",
+    "CONTROL VOLTS",
+    "CONTROL CIRCUIT",
+    "CTRL VOLTS",
+    "CTRL V",
+    "CONTROL V"
+   ],
+   "range": [
+    6,
+    600
+   ],
+   "standard": [
+    24,
+    115,
+    120,
+    208,
+    230,
+    240,
+    277,
+    460,
+    480
+   ]
+  },
+  "sccr": {
+   "label": "SCCR",
+   "type": "text",
+   "labels": [
+    "SCCR",
+    "SHORT CIRCUIT CURRENT RATING",
+    "SHORT CIRCUIT RATING",
+    "SC RATING"
+   ]
+  },
+  "power": {
+   "label": "Rated Power",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "HP",
+    "kW",
+    "W"
+   ],
+   "labels": [
+    "HP",
+    "H.P",
+    "HORSEPOWER",
+    "KW",
+    "RATED OUTPUT",
+    "OUTPUT",
+    "RATED POWER",
+    "MOTOR HP",
+    "MOTOR KW",
+    "POWER",
+    "NOMINAL POWER"
+   ],
+   "suffix": [
+    "HP",
+    "KW"
+   ],
+   "range": [
+    0.01,
+    50000
+   ],
+   "hint": "Rated horsepower or kW (motor/driver output)"
+  },
+  "rpm": {
+   "label": "RPM",
+   "type": "number",
+   "labels": [
+    "RPM",
+    "R.P.M",
+    "R/MIN",
+    "MIN-1",
+    "1/MIN",
+    "FULL LOAD RPM",
+    "FL RPM",
+    "F.L. RPM",
+    "SPEED",
+    "RATED SPEED",
+    "VELOCIDAD",
+    "R.P.M."
+   ],
+   "suffix": [
+    "RPM",
+    "R/MIN"
+   ],
+   "range": [
+    10,
+    60000
+   ],
+   "hint": "Rated speed"
+  },
+  "frame": {
+   "label": "Frame",
+   "type": "code",
+   "labels": [
+    "FRAME",
+    "FRAME SIZE",
+    "FR",
+    "FRM"
+   ],
+   "hint": "Motor frame, e.g. 256T",
+   "require_digit": true
+  },
+  "enclosure": {
+   "label": "Enclosure",
+   "type": "text",
+   "labels": [
+    "ENCL",
+    "ENCLOSURE",
+    "ENC",
+    "ENCLOSURE TYPE",
+    "ENCL TYPE"
+   ],
+   "enum": [
+    "TEFC",
+    "TENV",
+    "TEAO",
+    "TEBC",
+    "TEFV",
+    "TEXP",
+    "ODP",
+    "DP",
+    "WPI",
+    "WPII",
+    "XP",
+    "EXPL PROOF",
+    "OPEN",
+    "IP54",
+    "IP55",
+    "IP56",
+    "IP23",
+    "IP44",
+    "NEMA 1",
+    "NEMA 3R",
+    "NEMA 4",
+    "NEMA 4X",
+    "NEMA 12"
+   ],
+   "search": true,
+   "hint": "Enclosure type e.g. TEFC, ODP, NEMA 3R"
+  },
+  "efficiency_nominal": {
+   "label": "Nominal Efficiency %",
+   "type": "number",
+   "labels": [
+    "NEMA NOM EFF",
+    "NEMA NOMINAL EFFICIENCY",
+    "NEMA NOMINAL EFF",
+    "NOM EFF",
+    "NOM. EFF",
+    "NOMINAL EFF",
+    "NOMINAL EFFICIENCY",
+    "NOM EFFICIENCY",
+    "NEMA EFF",
+    "EFF",
+    "EFFICIENCY",
+    "FL EFF",
+    "FULL LOAD EFF"
+   ],
+   "range": [
+    30,
+    100
+   ],
+   "hint": "Nominal full-load efficiency %"
+  },
+  "efficiency_guaranteed": {
+   "label": "Guaranteed Min Efficiency %",
+   "type": "number",
+   "labels": [
+    "GUAR EFF",
+    "GUAR. EFF",
+    "GUARANTEED EFF",
+    "GUARANTEED EFFICIENCY",
+    "GTD EFF",
+    "MIN EFF",
+    "MINIMUM EFF",
+    "GUAR MIN EFF"
+   ],
+   "range": [
+    30,
+    100
+   ]
+  },
+  "efficiency_class": {
+   "label": "Efficiency Class",
+   "type": "text",
+   "labels": [
+    "EFF CLASS",
+    "EFFICIENCY CLASS",
+    "IE CLASS",
+    "EFF LEVEL"
+   ],
+   "enum": [
+    "NEMA PREMIUM",
+    "PREMIUM EFFICIENCY",
+    "PREMIUM EFFICIENT",
+    "SUPER PREMIUM",
+    "HIGH EFFICIENCY",
+    "ENERGY EFFICIENT",
+    "EPACT",
+    "IE1",
+    "IE2",
+    "IE3",
+    "IE4",
+    "IE5",
+    "STANDARD EFFICIENCY"
+   ],
+   "search": true
+  },
+  "service_factor": {
+   "label": "Service Factor",
+   "type": "number",
+   "labels": [
+    "SF",
+    "S.F",
+    "S/F",
+    "SERV FACT",
+    "SERV. FACT",
+    "SERV FACTOR",
+    "SERVICE FACTOR",
+    "SERVICE FACT"
+   ],
+   "range": [
+    1.0,
+    2.0
+   ],
+   "standard": [
+    1.0,
+    1.15,
+    1.25,
+    1.35,
+    1.4,
+    1.5
+   ]
+  },
+  "insulation_class": {
+   "label": "Insulation Class",
+   "type": "letter",
+   "labels": [
+    "INS CL",
+    "INS CLASS",
+    "INSUL CL",
+    "INSUL CLASS",
+    "INSULATION CLASS",
+    "INSULATION",
+    "INSUL",
+    "INS",
+    "CLASS",
+    "CL"
+   ],
+   "enum": [
+    "A",
+    "B",
+    "F",
+    "H",
+    "N",
+    "R"
+   ]
+  },
+  "nema_design": {
+   "label": "NEMA Design",
+   "type": "letter",
+   "labels": [
+    "NEMA DESIGN",
+    "NEMA DES",
+    "DESIGN",
+    "DES",
+    "DSGN",
+    "DESIGN LETTER"
+   ],
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "N",
+    "H",
+    "E"
+   ]
+  },
+  "kva_code": {
+   "label": "kVA Code",
+   "type": "letter",
+   "labels": [
+    "KVA CODE",
+    "KVA CODE LETTER",
+    "LOCKED ROTOR CODE",
+    "LR CODE",
+    "LR KVA CODE",
+    "CODE",
+    "CODE LETTER"
+   ],
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V"
+   ]
+  },
+  "duty": {
+   "label": "Duty / Time Rating",
+   "type": "text",
+   "labels": [
+    "DUTY",
+    "TIME RATING",
+    "TIME RTG",
+    "RATING",
+    "TIME",
+    "DUTY CYCLE"
+   ],
+   "enum": [
+    "CONTINUOUS",
+    "CONT",
+    "S1",
+    "S2",
+    "S3",
+    "INTERMITTENT",
+    "INT"
+   ]
+  },
+  "ambient": {
+   "label": "Max Ambient",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°C",
+    "C",
+    "°F",
+    "F"
+   ],
+   "labels": [
+    "MAX AMB",
+    "MAX AMBIENT",
+    "MAX. AMB",
+    "AMB",
+    "AMBIENT",
+    "AMB TEMP",
+    "AMBIENT TEMP",
+    "TA",
+    "MAX AMBIENT TEMP",
+    "MAX C AMB",
+    "MAX AMB C",
+    "MAX. AMB. C",
+    "MAX °C AMB",
+    "MAX AMB °C"
+   ],
+   "range": [
+    -60,
+    200
+   ]
+  },
+  "temp_rise": {
+   "label": "Temp Rise",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°C",
+    "C",
+    "°F",
+    "F"
+   ],
+   "labels": [
+    "TEMP RISE",
+    "TEMP. RISE",
+    "RISE",
+    "TEMPERATURE RISE",
+    "AIR TEMP RISE",
+    "TEMP RISE RANGE"
+   ],
+   "range": [
+    1,
+    300
+   ]
+  },
+  "poles": {
+   "label": "Poles",
+   "type": "number",
+   "labels": [
+    "POLES",
+    "POLE",
+    "NO. OF POLES"
+   ],
+   "range": [
+    2,
+    48
+   ]
+  },
+  "bearing_de": {
+   "label": "Bearing DE (Shaft End)",
+   "type": "code",
+   "labels": [
+    "DE BRG",
+    "DE BEARING",
+    "BRG DE",
+    "SHAFT END BRG",
+    "SHAFT END BEARING",
+    "SH END BRG",
+    "DRIVE END BRG",
+    "DRIVE END BEARING",
+    "DRIVE END",
+    "DE",
+    "BEARING DE",
+    "FRONT BRG",
+    "BRG SH END"
+   ],
+   "require_digit": true
+  },
+  "bearing_ode": {
+   "label": "Bearing ODE (Opp. End)",
+   "type": "code",
+   "labels": [
+    "ODE BRG",
+    "ODE BEARING",
+    "BRG ODE",
+    "OPP END BRG",
+    "OPP END BEARING",
+    "OPP. END BRG",
+    "OPP DRIVE END",
+    "OPP END",
+    "ODE",
+    "OPE",
+    "NDE",
+    "BEARING ODE",
+    "REAR BRG",
+    "BRG OPP END"
+   ],
+   "require_digit": true
+  },
+  "inverter_duty": {
+   "label": "Inverter / VFD Rating",
+   "type": "text",
+   "labels": [
+    "INVERTER DUTY",
+    "INV DUTY",
+    "INVERTER",
+    "VFD",
+    "VFD RATED",
+    "SPEED RANGE",
+    "CT SPEED RANGE",
+    "VT SPEED RANGE",
+    "CONST TORQUE",
+    "CONSTANT TORQUE",
+    "VARIABLE TORQUE",
+    "TURNDOWN"
+   ],
+   "enum": [
+    "INVERTER DUTY",
+    "INVERTER READY",
+    "VFD RATED"
+   ],
+   "search": true
+  },
+  "thermal_protection": {
+   "label": "Thermal Protection",
+   "type": "text",
+   "labels": [
+    "THERMAL PROT",
+    "THERMAL PROTECTION",
+    "THERMAL PROTECTOR",
+    "THERMALLY PROTECTED",
+    "THERM PROT",
+    "THERMOSTAT",
+    "THERMOSTATS",
+    "T-STAT",
+    "PROTECTION"
+   ],
+   "enum": [
+    "AUTO",
+    "MANUAL",
+    "NONE",
+    "NOT THERMALLY PROTECTED",
+    "THERMALLY PROTECTED"
+   ]
+  },
+  "max_kvar": {
+   "label": "Max Corrective kVAR",
+   "type": "number",
+   "labels": [
+    "MAX KVAR",
+    "MAX CORR KVAR",
+    "MAX CORRECTIVE KVAR",
+    "CORRECTIVE KVAR",
+    "KVAR",
+    "MAX PF CORR KVAR"
+   ],
+   "range": [
+    0.01,
+    10000
+   ]
+  },
+  "shaft_dia": {
+   "label": "Shaft Diameter",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "IN",
+    "\"",
+    "MM"
+   ],
+   "labels": [
+    "SHAFT DIA",
+    "SHAFT DIAMETER",
+    "SHAFT",
+    "SH DIA"
+   ]
+  },
+  "connection": {
+   "label": "Connection / Wiring",
+   "type": "text",
+   "labels": [
+    "CONN",
+    "CONNECTION",
+    "CONN DIAG",
+    "CONNECTION DIAGRAM",
+    "WIRING",
+    "WIRING DIAGRAM",
+    "DIAGRAM",
+    "DIAG"
+   ]
+  },
+  "altitude": {
+   "label": "Max Altitude",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "FT",
+    "M",
+    "MASL"
+   ],
+   "labels": [
+    "ALTITUDE",
+    "ALT",
+    "MAX ALT",
+    "MAX ALTITUDE"
+   ]
+  },
+  "ip_rating": {
+   "label": "IP Rating",
+   "type": "text",
+   "labels": [
+    "IP",
+    "IP RATING",
+    "PROTECTION CLASS"
+   ],
+   "pattern": "IP\\s?\\d{2}",
+   "search": true
+  },
+  "weight": {
+   "label": "Weight",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "LBS",
+    "LB",
+    "KG"
+   ],
+   "labels": [
+    "WT",
+    "WEIGHT",
+    "WGT",
+    "APPROX WT",
+    "APPROX. WT",
+    "SHIPPING WT",
+    "SHIP WT",
+    "NET WT",
+    "OPERATING WT",
+    "MASS"
+   ]
+  },
+  "listings": {
+   "label": "Listings / Certifications",
+   "type": "text",
+   "labels": [
+    "LISTED",
+    "CERTIFIED",
+    "APPROVALS"
+   ],
+   "enum": [
+    "UL",
+    "CUL",
+    "CSA",
+    "ETL",
+    "CE",
+    "ASME",
+    "UR",
+    "AHRI",
+    "ENERGY STAR",
+    "CEE",
+    "DLC",
+    "FM",
+    "ATEX",
+    "ULC",
+    "NRTL"
+   ],
+   "search": true,
+   "multi": true
+  },
+  "flow": {
+   "label": "Rated Flow / Capacity",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "GPM",
+    "USGPM",
+    "US GPM",
+    "GPH",
+    "CFM",
+    "SCFM",
+    "ACFM",
+    "ICFM",
+    "M3/H",
+    "M3/HR",
+    "M3/MIN",
+    "L/S",
+    "L/MIN",
+    "LPM"
+   ],
+   "labels": [
+    "GPM",
+    "US GPM",
+    "USGPM",
+    "FLOW",
+    "FLOW RATE",
+    "RATED FLOW",
+    "DESIGN FLOW",
+    "CAPACITY",
+    "CAP",
+    "CFM",
+    "ACFM",
+    "SCFM",
+    "ICFM",
+    "FAD",
+    "FREE AIR DELIVERY",
+    "DELIVERY",
+    "AIR DELIVERY",
+    "M3/H",
+    "L/S",
+    "L/MIN"
+   ],
+   "suffix": [
+    "GPM",
+    "USGPM",
+    "CFM",
+    "SCFM",
+    "ACFM",
+    "ICFM",
+    "GPH",
+    "M3/H",
+    "M3/MIN",
+    "L/S",
+    "L/MIN",
+    "LPM"
+   ],
+   "range": [
+    0.01,
+    1000000
+   ],
+   "hint": "Rated flow (GPM for liquids, CFM/ACFM/SCFM for air)"
+  },
+  "head": {
+   "label": "Rated Head (TDH)",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "FT",
+    "FT HD",
+    "FEET",
+    "M",
+    "PSI"
+   ],
+   "labels": [
+    "TDH",
+    "TOTAL HEAD",
+    "TOT HEAD",
+    "TOTAL DYNAMIC HEAD",
+    "HEAD",
+    "HD",
+    "FT HD",
+    "FT HEAD",
+    "RATED HEAD",
+    "DESIGN HEAD"
+   ],
+   "suffix": [
+    "FT HD",
+    "FT. HD",
+    "FT TDH",
+    "FT HEAD"
+   ],
+   "range": [
+    0.1,
+    20000
+   ],
+   "hint": "Rated head / TDH"
+  },
+  "impeller_dia": {
+   "label": "Impeller Diameter",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "IN",
+    "\"",
+    "MM"
+   ],
+   "labels": [
+    "IMP DIA",
+    "IMP. DIA",
+    "IMPELLER DIA",
+    "IMPELLER DIAMETER",
+    "IMPELLER",
+    "IMP",
+    "IMP SIZE",
+    "TRIM",
+    "IMPELLER TRIM",
+    "IMP TRIM"
+   ]
+  },
+  "impeller_max": {
+   "label": "Max Impeller Diameter",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "IN",
+    "\"",
+    "MM"
+   ],
+   "labels": [
+    "MAX IMP",
+    "MAX IMPELLER",
+    "MAX IMP DIA",
+    "MAX DIA",
+    "MAX IMPELLER DIA"
+   ]
+  },
+  "pump_size": {
+   "label": "Pump Size",
+   "type": "code",
+   "labels": [
+    "SIZE",
+    "PUMP SIZE",
+    "SZ"
+   ],
+   "pattern": "\\d+(?:\\.\\d+)?\\s*[Xx]\\s*\\d+(?:\\.\\d+)?(?:\\s*[Xx\\-]\\s*\\d+(?:\\.\\d+)?)?",
+   "require_digit": true
+  },
+  "stages": {
+   "label": "Stages",
+   "type": "number",
+   "labels": [
+    "STAGES",
+    "STAGE",
+    "STG",
+    "NO. OF STAGES",
+    "NO OF STAGES"
+   ],
+   "range": [
+    1,
+    50
+   ]
+  },
+  "pump_efficiency": {
+   "label": "Pump Efficiency %",
+   "type": "number",
+   "labels": [
+    "PUMP EFF",
+    "EFF",
+    "EFFICIENCY",
+    "PUMP EFFICIENCY",
+    "BEP EFF"
+   ],
+   "range": [
+    5,
+    100
+   ]
+  },
+  "npshr": {
+   "label": "NPSHr",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "FT",
+    "M"
+   ],
+   "labels": [
+    "NPSHR",
+    "NPSH R",
+    "NPSH REQ",
+    "NPSH REQD",
+    "NPSH REQUIRED",
+    "NPSH"
+   ],
+   "range": [
+    0.1,
+    500
+   ]
+  },
+  "specific_gravity": {
+   "label": "Specific Gravity",
+   "type": "number",
+   "labels": [
+    "SP GR",
+    "SP. GR",
+    "SPEC GRAV",
+    "SPECIFIC GRAVITY",
+    "SG",
+    "S.G"
+   ],
+   "range": [
+    0.3,
+    3
+   ]
+  },
+  "liquid": {
+   "label": "Liquid / Service",
+   "type": "text",
+   "labels": [
+    "LIQUID",
+    "FLUID",
+    "SERVICE",
+    "PUMPAGE",
+    "MEDIUM",
+    "LIQUID PUMPED"
+   ]
+  },
+  "material": {
+   "label": "Material / Construction",
+   "type": "text",
+   "labels": [
+    "MATL",
+    "MATERIAL",
+    "MATERIALS",
+    "CONST",
+    "CONSTRUCTION",
+    "CASING",
+    "CASING MATL",
+    "FITTING",
+    "BODY"
+   ]
+  },
+  "seal": {
+   "label": "Seal",
+   "type": "text",
+   "labels": [
+    "SEAL",
+    "SEAL TYPE",
+    "MECH SEAL",
+    "MECHANICAL SEAL",
+    "PACKING",
+    "SEAL CODE"
+   ]
+  },
+  "rotation": {
+   "label": "Rotation",
+   "type": "text",
+   "labels": [
+    "ROTATION",
+    "ROT",
+    "DIRECTION OF ROTATION"
+   ],
+   "enum": [
+    "CW",
+    "CCW",
+    "CLOCKWISE",
+    "COUNTERCLOCKWISE",
+    "COUNTER CLOCKWISE"
+   ]
+  },
+  "max_temp": {
+   "label": "Max Temperature",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "MAX TEMP",
+    "MAX. TEMP",
+    "MAX TEMPERATURE",
+    "MAX WATER TEMP",
+    "MAX FLUID TEMP",
+    "MAX LIQ TEMP",
+    "MAX LIQUID TEMP",
+    "MAX OPERATING TEMP",
+    "MAX DESIGN TEMP",
+    "MAX WORKING TEMP",
+    "DESIGN TEMP",
+    "MAX ALLOWABLE TEMP"
+   ],
+   "range": [
+    -100,
+    2000
+   ]
+  },
+  "mawp": {
+   "label": "MAWP / Max Working Pressure",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "PSIG",
+    "PSI",
+    "BAR",
+    "KPA",
+    "MPA"
+   ],
+   "labels": [
+    "MAWP",
+    "M.A.W.P",
+    "MAX ALLOWABLE WORKING PRESSURE",
+    "MAX ALLOW WORKING PRESSURE",
+    "MAX ALLOW W.P",
+    "MAX WORKING PRESSURE",
+    "MAX WORK PRESS",
+    "MAX W.P",
+    "MAX WP",
+    "MWP",
+    "WORKING PRESSURE",
+    "WORK PRESS",
+    "WP",
+    "DESIGN PRESSURE",
+    "DESIGN PRESS",
+    "MAX PRESSURE",
+    "MAX PRESS"
+   ],
+   "range": [
+    0.1,
+    20000
+   ]
+  },
+  "test_pressure": {
+   "label": "Test Pressure",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "PSIG",
+    "PSI",
+    "BAR",
+    "KPA"
+   ],
+   "labels": [
+    "TEST PRESSURE",
+    "TEST PRESS",
+    "TESTED AT",
+    "HYDRO TEST",
+    "HYDROSTATIC TEST",
+    "HYDROSTATIC TEST PRESSURE",
+    "TESTED"
+   ]
+  },
+  "pressure_rated": {
+   "label": "Rated / Operating Pressure",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "PSIG",
+    "PSI",
+    "BAR",
+    "KPA",
+    "MPA"
+   ],
+   "labels": [
+    "RATED PRESSURE",
+    "RATED PRESS",
+    "OPERATING PRESSURE",
+    "OPER PRESS",
+    "OPERATING PRESS",
+    "FULL LOAD PRESSURE",
+    "FULL LOAD PRESS",
+    "FLP",
+    "DISCHARGE PRESSURE",
+    "DISCH PRESS",
+    "NORMAL PRESSURE",
+    "PRESSURE",
+    "PRESS"
+   ],
+   "suffix": [
+    "PSIG",
+    "BAR"
+   ],
+   "range": [
+    0.1,
+    20000
+   ],
+   "hint": "Rated / full-load / operating pressure"
+  },
+  "pressure_max": {
+   "label": "Max Pressure",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "PSIG",
+    "PSI",
+    "BAR",
+    "KPA",
+    "MPA"
+   ],
+   "labels": [
+    "MAX PRESSURE",
+    "MAXIMUM PRESSURE",
+    "MAX PRESS",
+    "MAX DISCHARGE PRESSURE",
+    "MAX DISCH PRESS",
+    "MAX OPERATING PRESSURE",
+    "MAX OPER PRESS",
+    "UNLOAD PRESSURE",
+    "UNLOAD PRESS",
+    "MAX FINAL PRESSURE",
+    "MAX WORKING PRESSURE",
+    "MAX W.P",
+    "PRESION MAXIMA",
+    "PRESIÓN MÁXIMA",
+    "PRESSION MAXIMUM"
+   ],
+   "range": [
+    0.1,
+    20000
+   ]
+  },
+  "specific_power": {
+   "label": "Specific Power",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "KW/100 CFM",
+    "KW/100CFM",
+    "KW/M3/MIN",
+    "KW/(M3/MIN)"
+   ],
+   "labels": [
+    "SPECIFIC POWER",
+    "SPEC POWER",
+    "SPECIFIC PKG INPUT POWER",
+    "SPECIFIC PACKAGE INPUT POWER",
+    "KW/100 CFM",
+    "KW/100CFM"
+   ],
+   "range": [
+    5,
+    60
+   ]
+  },
+  "control_type": {
+   "label": "Control Type",
+   "type": "text",
+   "labels": [
+    "CONTROL TYPE",
+    "CONTROL",
+    "CONTROLS",
+    "CONTROLLER",
+    "REGULATION",
+    "CAPACITY CONTROL"
+   ],
+   "enum": [
+    "LOAD/UNLOAD",
+    "LOAD-UNLOAD",
+    "MODULATION",
+    "MODULATING",
+    "VSD",
+    "VFD",
+    "VARIABLE SPEED",
+    "START/STOP",
+    "AUTO DUAL",
+    "DUAL CONTROL",
+    "VARIABLE DISPLACEMENT"
+   ]
+  },
+  "cooling_type": {
+   "label": "Cooling",
+   "type": "text",
+   "labels": [
+    "COOLING",
+    "COOLING TYPE",
+    "COOLING METHOD",
+    "COOLED"
+   ],
+   "enum": [
+    "AIR COOLED",
+    "AIR-COOLED",
+    "WATER COOLED",
+    "WATER-COOLED",
+    "EVAPORATIVE"
+   ],
+   "search": true
+  },
+  "lubrication": {
+   "label": "Lubrication",
+   "type": "text",
+   "labels": [
+    "LUBRICATION",
+    "LUBE",
+    "LUBRICANT",
+    "OIL TYPE",
+    "COMPRESSOR OIL",
+    "OIL"
+   ],
+   "enum": [
+    "OIL FREE",
+    "OIL-FREE",
+    "OIL LESS",
+    "OILLESS",
+    "OIL FLOODED",
+    "OIL-FLOODED",
+    "OIL INJECTED",
+    "OIL-INJECTED",
+    "LUBRICATED"
+   ],
+   "search": true
+  },
+  "fan_power": {
+   "label": "Fan Motor Power",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "HP",
+    "kW",
+    "W"
+   ],
+   "labels": [
+    "FAN HP",
+    "FAN MOTOR HP",
+    "FAN MTR HP",
+    "FAN KW",
+    "FAN MOTOR KW",
+    "FAN MOTOR",
+    "COND FAN HP",
+    "CONDENSER FAN HP",
+    "OD FAN HP",
+    "OUTDOOR FAN HP",
+    "COOLING FAN HP",
+    "FAN"
+   ],
+   "range": [
+    0.01,
+    2000
+   ]
+  },
+  "fan_fla": {
+   "label": "Fan Motor FLA",
+   "type": "number",
+   "labels": [
+    "FAN FLA",
+    "FAN AMPS",
+    "FAN MOTOR FLA",
+    "FAN MOTOR AMPS",
+    "FAN MTR FLA",
+    "COND FAN FLA",
+    "CONDENSER FAN FLA",
+    "OD FAN FLA",
+    "OUTDOOR FAN FLA",
+    "COOLING FAN FLA",
+    "FAN MOTOR A"
+   ],
+   "range": [
+    0.01,
+    5000
+   ]
+  },
+  "fan_rpm": {
+   "label": "Fan RPM",
+   "type": "number",
+   "labels": [
+    "FAN RPM",
+    "FAN SPEED"
+   ],
+   "range": [
+    10,
+    20000
+   ]
+  },
+  "fan_diameter": {
+   "label": "Fan Diameter",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "IN",
+    "\"",
+    "FT",
+    "MM"
+   ],
+   "labels": [
+    "FAN DIA",
+    "FAN DIAMETER",
+    "FAN SIZE"
+   ]
+  },
+  "dew_point": {
+   "label": "Pressure Dew Point",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "PRESSURE DEW POINT",
+    "PDP",
+    "DEW POINT",
+    "DEWPOINT",
+    "RATED DEW POINT"
+   ],
+   "range": [
+    -120,
+    100
+   ]
+  },
+  "inlet_temp": {
+   "label": "Rated Inlet Temp",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "INLET TEMP",
+    "INLET AIR TEMP",
+    "MAX INLET TEMP",
+    "INLET TEMPERATURE",
+    "MAX INLET AIR TEMP"
+   ],
+   "range": [
+    -60,
+    500
+   ]
+  },
+  "tank_volume": {
+   "label": "Tank / Receiver Volume",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "GAL",
+    "GALS",
+    "GALLONS",
+    "US GAL",
+    "L",
+    "LITERS",
+    "CU FT",
+    "FT3"
+   ],
+   "labels": [
+    "TANK CAPACITY",
+    "TANK VOLUME",
+    "TANK SIZE",
+    "STORAGE CAPACITY",
+    "NOMINAL CAPACITY",
+    "RECEIVER",
+    "RECEIVER SIZE",
+    "VOLUME",
+    "GALLONS",
+    "GAL",
+    "CAPACITY",
+    "WATER CONTENT",
+    "CU FT"
+   ],
+   "suffix": [
+    "GAL",
+    "GALLONS",
+    "GALS"
+   ],
+   "range": [
+    0.1,
+    1000000
+   ]
+  },
+  "mdmt": {
+   "label": "MDMT",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "MDMT",
+    "M.D.M.T",
+    "MIN DESIGN METAL TEMP",
+    "MINIMUM DESIGN METAL TEMPERATURE"
+   ],
+   "range": [
+    -320,
+    300
+   ]
+  },
+  "national_board": {
+   "label": "National Board #",
+   "type": "code",
+   "labels": [
+    "NATL BD NO",
+    "NAT'L BD NO",
+    "NATL BD",
+    "NAT'L BD",
+    "NAT BD NO",
+    "NATIONAL BOARD NO",
+    "NATIONAL BOARD",
+    "NB NO",
+    "NB",
+    "N.B. NO",
+    "N.B"
+   ],
+   "require_digit": true
+  },
+  "asme_stamp": {
+   "label": "ASME Stamp / Section",
+   "type": "text",
+   "labels": [
+    "ASME STAMP",
+    "STAMP",
+    "CODE STAMP",
+    "ASME"
+   ],
+   "enum": [
+    "SECTION VIII",
+    "SECTION IV",
+    "SECTION I",
+    "SEC VIII",
+    "SEC IV",
+    "SEC I",
+    "DIV 1",
+    "HLW",
+    "U STAMP",
+    "S STAMP",
+    "H STAMP"
+   ],
+   "search": true
+  },
+  "relief_valve": {
+   "label": "Relief / Safety Valve Setting",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "PSIG",
+    "PSI",
+    "BAR",
+    "KPA"
+   ],
+   "labels": [
+    "RELIEF VALVE",
+    "RELIEF VALVE SETTING",
+    "RELIEF SETTING",
+    "SAFETY VALVE",
+    "SAFETY VALVE SETTING",
+    "RV SETTING",
+    "SV SETTING",
+    "PRV SETTING"
+   ]
+  },
+  "cooling_capacity": {
+   "label": "Cooling Capacity",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "TONS",
+    "TON",
+    "TR",
+    "BTUH",
+    "BTU/H",
+    "BTU/HR",
+    "MBH",
+    "KW"
+   ],
+   "labels": [
+    "COOLING CAPACITY",
+    "COOLING CAP",
+    "TOTAL COOLING",
+    "TOTAL COOLING CAPACITY",
+    "NOMINAL COOLING",
+    "NOMINAL CAPACITY",
+    "NOMINAL TONS",
+    "NOM TONS",
+    "NOM CAP",
+    "NOMINAL CAP",
+    "TONS",
+    "TONNAGE",
+    "CAPACITY",
+    "COOLING",
+    "REFRIGERATION CAPACITY",
+    "TONS REFRIGERATION"
+   ],
+   "suffix": [
+    "TONS",
+    "TON",
+    "TR"
+   ],
+   "range": [
+    0.1,
+    100000
+   ],
+   "hint": "Cooling capacity in tons or BTU/h"
+  },
+  "heating_input": {
+   "label": "Heating Input",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "BTUH",
+    "BTU/H",
+    "BTU/HR",
+    "MBH",
+    "MBTUH",
+    "KW",
+    "CFH",
+    "GPH"
+   ],
+   "labels": [
+    "HEATING INPUT",
+    "HTG INPUT",
+    "GAS INPUT",
+    "INPUT BTUH",
+    "INPUT BTU/HR",
+    "INPUT RATING",
+    "MAX INPUT",
+    "MAXIMUM INPUT",
+    "MIN INPUT",
+    "INPUT",
+    "FIRING RATE",
+    "BTU INPUT",
+    "RATED INPUT BTU",
+    "INPUT MAX",
+    "INPUT MAX."
+   ],
+   "range": [
+    1,
+    1000000000
+   ],
+   "hint": "Fuel/heat input (BTU/h, MBH)"
+  },
+  "heating_output": {
+   "label": "Heating Output / Capacity",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "BTUH",
+    "BTU/H",
+    "BTU/HR",
+    "MBH",
+    "MBTUH",
+    "KW"
+   ],
+   "labels": [
+    "HEATING OUTPUT",
+    "HTG OUTPUT",
+    "HEATING CAPACITY",
+    "HEATING CAP",
+    "OUTPUT CAPACITY",
+    "GROSS OUTPUT",
+    "NET OUTPUT",
+    "NET RATING",
+    "BONNET CAPACITY",
+    "OUTPUT BTUH",
+    "OUTPUT",
+    "OUTPUT CAP",
+    "OUTPUT CAP."
+   ],
+   "range": [
+    1,
+    1000000000
+   ]
+  },
+  "heat_kw": {
+   "label": "Electric Heat",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "KW",
+    "W"
+   ],
+   "labels": [
+    "HEATER KW",
+    "ELEC HEAT",
+    "ELECTRIC HEAT",
+    "ELECTRIC HEAT KW",
+    "HEAT KW",
+    "AUX HEAT",
+    "STRIP HEAT",
+    "HEATER",
+    "HEATING ELEMENT",
+    "TOTAL KW",
+    "TOTAL WATTS",
+    "ELEMENT WATTS",
+    "WATTAGE"
+   ],
+   "range": [
+    0.01,
+    100000
+   ]
+  },
+  "element_upper": {
+   "label": "Upper Element",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "W",
+    "KW"
+   ],
+   "labels": [
+    "UPPER ELEMENT",
+    "UPPER ELEMENT WATTS",
+    "UPPER WATTS",
+    "UPPER"
+   ]
+  },
+  "element_lower": {
+   "label": "Lower Element",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "W",
+    "KW"
+   ],
+   "labels": [
+    "LOWER ELEMENT",
+    "LOWER ELEMENT WATTS",
+    "LOWER WATTS",
+    "LOWER"
+   ]
+  },
+  "seer": {
+   "label": "SEER",
+   "type": "number",
+   "labels": [
+    "SEER"
+   ],
+   "range": [
+    5,
+    40
+   ]
+  },
+  "seer2": {
+   "label": "SEER2",
+   "type": "number",
+   "labels": [
+    "SEER2",
+    "SEER 2"
+   ],
+   "range": [
+    5,
+    40
+   ]
+  },
+  "eer": {
+   "label": "EER",
+   "type": "number",
+   "labels": [
+    "EER",
+    "EER2",
+    "EER 2"
+   ],
+   "range": [
+    3,
+    40
+   ]
+  },
+  "ieer": {
+   "label": "IEER",
+   "type": "number",
+   "labels": [
+    "IEER"
+   ],
+   "range": [
+    3,
+    40
+   ]
+  },
+  "hspf": {
+   "label": "HSPF",
+   "type": "number",
+   "labels": [
+    "HSPF",
+    "HSPF2",
+    "HSPF 2"
+   ],
+   "range": [
+    3,
+    20
+   ]
+  },
+  "cop": {
+   "label": "COP",
+   "type": "number",
+   "labels": [
+    "COP"
+   ],
+   "range": [
+    0.5,
+    15
+   ]
+  },
+  "afue": {
+   "label": "AFUE %",
+   "type": "number",
+   "labels": [
+    "AFUE",
+    "A.F.U.E"
+   ],
+   "range": [
+    50,
+    100
+   ]
+  },
+  "refrigerant": {
+   "label": "Refrigerant",
+   "type": "text",
+   "labels": [
+    "REFRIGERANT",
+    "REFRIG",
+    "REFRIGERANT TYPE",
+    "REFRIG TYPE",
+    "REF TYPE",
+    "REF",
+    "GAS TYPE R"
+   ],
+   "pattern": "R-?\\s?\\d{2,4}[A-Z]{0,2}|HFO-?\\s?\\d{4}[A-Z]{0,2}",
+   "search": true,
+   "hint": "e.g. R-410A, R-454B, R-134a"
+  },
+  "refrigerant_charge": {
+   "label": "Refrigerant Charge",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "LBS",
+    "LB",
+    "OZ",
+    "KG",
+    "LB-OZ"
+   ],
+   "labels": [
+    "REFRIGERANT CHARGE",
+    "REFRIG CHARGE",
+    "FACTORY CHARGE",
+    "FACTORY CHARGED",
+    "CHARGE",
+    "OPERATING CHARGE",
+    "CHARGE PER CIRCUIT",
+    "CKT CHARGE"
+   ],
+   "range": [
+    0.01,
+    50000
+   ]
+  },
+  "comp_qty": {
+   "label": "Compressor Qty",
+   "type": "number",
+   "labels": [
+    "NO. OF COMPRESSORS",
+    "NO OF COMPRESSORS",
+    "NUMBER OF COMPRESSORS",
+    "COMPRESSOR QTY",
+    "COMP QTY",
+    "COMPRESSORS",
+    "QTY COMPRESSORS"
+   ],
+   "range": [
+    1,
+    50
+   ]
+  },
+  "blower_power": {
+   "label": "Indoor Blower / Supply Fan Power",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "HP",
+    "kW",
+    "W"
+   ],
+   "labels": [
+    "BLOWER HP",
+    "BLOWER MOTOR HP",
+    "BLOWER MOTOR",
+    "EVAP FAN HP",
+    "EVAPORATOR FAN HP",
+    "INDOOR FAN HP",
+    "ID FAN HP",
+    "SUPPLY FAN HP",
+    "IFM HP",
+    "INDOOR MOTOR HP",
+    "AIR HANDLER HP",
+    "BLOWER KW",
+    "COMBUSTION AIR FAN HP",
+    "COMB AIR FAN HP",
+    "BURNER MOTOR HP",
+    "BLOWER"
+   ],
+   "range": [
+    0.01,
+    2000
+   ]
+  },
+  "blower_fla": {
+   "label": "Indoor Blower / Supply Fan FLA",
+   "type": "number",
+   "labels": [
+    "BLOWER FLA",
+    "BLOWER AMPS",
+    "BLOWER MOTOR FLA",
+    "EVAP FAN FLA",
+    "EVAPORATOR FAN FLA",
+    "INDOOR FAN FLA",
+    "ID FAN FLA",
+    "SUPPLY FAN FLA",
+    "IFM FLA",
+    "INDOOR MOTOR FLA",
+    "BURNER MOTOR FLA",
+    "COMB AIR FAN FLA"
+   ],
+   "range": [
+    0.01,
+    5000
+   ]
+  },
+  "airflow": {
+   "label": "Airflow",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "CFM",
+    "SCFM",
+    "L/S",
+    "M3/H"
+   ],
+   "labels": [
+    "AIRFLOW",
+    "AIR FLOW",
+    "NOMINAL CFM",
+    "NOM CFM",
+    "SUPPLY CFM",
+    "RATED CFM",
+    "CFM",
+    "AIR VOLUME"
+   ],
+   "suffix": [
+    "CFM"
+   ],
+   "range": [
+    1,
+    10000000
+   ]
+  },
+  "design_pressure_high": {
+   "label": "Design Pressure (High Side)",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "PSIG",
+    "PSI",
+    "KPA",
+    "BAR"
+   ],
+   "labels": [
+    "DESIGN PRESSURE HIGH",
+    "DESIGN PRESS HIGH",
+    "HIGH SIDE",
+    "HI SIDE",
+    "HIGH SIDE PRESSURE",
+    "HIGH SIDE DESIGN PRESSURE",
+    "DESIGN HIGH",
+    "HIGH PRESSURE SIDE",
+    "TEST PRESSURE HIGH",
+    "HIGH",
+    "HI",
+    "TEST PRESSURE HI",
+    "DESIGN PRESSURE HI"
+   ],
+   "range": [
+    10,
+    2000
+   ]
+  },
+  "design_pressure_low": {
+   "label": "Design Pressure (Low Side)",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "PSIG",
+    "PSI",
+    "KPA",
+    "BAR"
+   ],
+   "labels": [
+    "DESIGN PRESSURE LOW",
+    "DESIGN PRESS LOW",
+    "LOW SIDE",
+    "LO SIDE",
+    "LOW SIDE PRESSURE",
+    "LOW SIDE DESIGN PRESSURE",
+    "DESIGN LOW",
+    "LOW PRESSURE SIDE",
+    "TEST PRESSURE LOW",
+    "LOW",
+    "LO",
+    "TEST PRESSURE LO",
+    "DESIGN PRESSURE LO"
+   ],
+   "range": [
+    5,
+    2000
+   ]
+  },
+  "gas_type": {
+   "label": "Fuel / Gas Type",
+   "type": "text",
+   "labels": [
+    "FUEL",
+    "FUEL TYPE",
+    "GAS",
+    "GAS TYPE",
+    "TYPE OF GAS",
+    "FOR USE WITH",
+    "FUEL GAS"
+   ],
+   "enum": [
+    "NATURAL GAS",
+    "NAT GAS",
+    "NAT. GAS",
+    "NATURAL",
+    "PROPANE",
+    "LP GAS",
+    "LPG",
+    "LP",
+    "NO. 2 OIL",
+    "#2 OIL",
+    "NO 2 OIL",
+    "FUEL OIL",
+    "DIESEL",
+    "DUAL FUEL",
+    "ELECTRIC"
+   ],
+   "search": true
+  },
+  "gas_pressure_min": {
+   "label": "Min Inlet Gas Pressure",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "IN WC",
+    "IN. W.C.",
+    "\"WC",
+    "W.C.",
+    "IN W.C.",
+    "PSI",
+    "KPA",
+    "MBAR"
+   ],
+   "labels": [
+    "MIN INLET GAS PRESSURE",
+    "MIN INLET PRESSURE",
+    "MIN GAS PRESSURE",
+    "MIN SUPPLY PRESSURE",
+    "MIN. INLET PRESS",
+    "INLET PRESSURE MIN",
+    "MIN GAS PRESS",
+    "MIN INLET"
+   ]
+  },
+  "gas_pressure_max": {
+   "label": "Max Inlet Gas Pressure",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "IN WC",
+    "IN. W.C.",
+    "\"WC",
+    "W.C.",
+    "IN W.C.",
+    "PSI",
+    "KPA",
+    "MBAR"
+   ],
+   "labels": [
+    "MAX INLET GAS PRESSURE",
+    "MAX INLET PRESSURE",
+    "MAX GAS PRESSURE",
+    "MAX SUPPLY PRESSURE",
+    "MAX. INLET PRESS",
+    "INLET PRESSURE MAX",
+    "MAX GAS PRESS",
+    "MAX INLET"
+   ]
+  },
+  "manifold_pressure": {
+   "label": "Manifold Pressure",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "IN WC",
+    "IN. W.C.",
+    "\"WC",
+    "W.C.",
+    "IN W.C.",
+    "PSI",
+    "KPA",
+    "MBAR"
+   ],
+   "labels": [
+    "MANIFOLD PRESSURE",
+    "MANIFOLD PRESS",
+    "MANIFOLD",
+    "MAN PRESS",
+    "OUTLET PRESSURE"
+   ]
+  },
+  "max_outlet_temp": {
+   "label": "Max Outlet Air Temp",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "MAX OUTLET TEMP",
+    "MAX OUTLET AIR TEMP",
+    "MAX OUTLET AIR TEMPERATURE",
+    "MAX DISCHARGE TEMP",
+    "MAX DISCHARGE AIR TEMP",
+    "MAX SUPPLY AIR TEMP",
+    "MAX OUTLET"
+   ],
+   "range": [
+    0,
+    1000
+   ]
+  },
+  "venting": {
+   "label": "Vent Category",
+   "type": "text",
+   "labels": [
+    "VENT CATEGORY",
+    "VENT CAT",
+    "CATEGORY",
+    "VENTING",
+    "VENT TYPE",
+    "VENT"
+   ],
+   "enum": [
+    "CATEGORY I",
+    "CATEGORY II",
+    "CATEGORY III",
+    "CATEGORY IV",
+    "CAT I",
+    "CAT II",
+    "CAT III",
+    "CAT IV",
+    "DIRECT VENT",
+    "POWER VENT"
+   ]
+  },
+  "efficiency_kw_ton": {
+   "label": "Full-Load kW/ton",
+   "type": "number",
+   "labels": [
+    "KW/TON",
+    "KW/TR",
+    "KW PER TON",
+    "FULL LOAD KW/TON",
+    "FL KW/TON",
+    "EFFICIENCY KW/TON"
+   ],
+   "range": [
+    0.2,
+    3
+   ]
+  },
+  "iplv": {
+   "label": "IPLV / NPLV",
+   "type": "number",
+   "labels": [
+    "IPLV",
+    "NPLV",
+    "IPLV.IP",
+    "NPLV.IP",
+    "IPLV IP",
+    "NPLV IP"
+   ],
+   "range": [
+    0.1,
+    40
+   ]
+  },
+  "evap_flow": {
+   "label": "Evaporator (CHW) Flow",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "GPM",
+    "L/S",
+    "M3/H"
+   ],
+   "labels": [
+    "EVAP FLOW",
+    "EVAPORATOR FLOW",
+    "EVAP GPM",
+    "EVAPORATOR GPM",
+    "CHW FLOW",
+    "CHILLED WATER FLOW",
+    "CHILLED WATER GPM",
+    "COOLER FLOW",
+    "COOLER GPM"
+   ]
+  },
+  "evap_pd": {
+   "label": "Evaporator Pressure Drop",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "FT",
+    "FT WC",
+    "PSI",
+    "KPA"
+   ],
+   "labels": [
+    "EVAP PD",
+    "EVAP P.D",
+    "EVAP DP",
+    "EVAP PRESSURE DROP",
+    "EVAPORATOR PRESSURE DROP",
+    "COOLER PD",
+    "COOLER PRESSURE DROP",
+    "CHW PD",
+    "CHW PRESSURE DROP"
+   ]
+  },
+  "evap_ewt": {
+   "label": "Evaporator EWT",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "EVAP EWT",
+    "EVAP ENT",
+    "EVAP ENTERING",
+    "COOLER EWT",
+    "CHW EWT",
+    "ENTERING CHILLED WATER",
+    "CHW ENT",
+    "CHW RETURN"
+   ]
+  },
+  "evap_lwt": {
+   "label": "Evaporator LWT",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "EVAP LWT",
+    "EVAP LVG",
+    "EVAP LEAVING",
+    "COOLER LWT",
+    "CHW LWT",
+    "LEAVING CHILLED WATER",
+    "CHW LVG",
+    "CHW SUPPLY"
+   ]
+  },
+  "cond_flow": {
+   "label": "Condenser Water Flow",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "GPM",
+    "L/S",
+    "M3/H"
+   ],
+   "labels": [
+    "COND FLOW",
+    "CONDENSER FLOW",
+    "COND GPM",
+    "CONDENSER GPM",
+    "CW FLOW",
+    "CONDENSER WATER FLOW",
+    "CONDENSER WATER GPM"
+   ]
+  },
+  "cond_pd": {
+   "label": "Condenser Pressure Drop",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "FT",
+    "FT WC",
+    "PSI",
+    "KPA"
+   ],
+   "labels": [
+    "COND PD",
+    "COND P.D",
+    "COND DP",
+    "COND PRESSURE DROP",
+    "CONDENSER PRESSURE DROP",
+    "CW PD",
+    "CW PRESSURE DROP"
+   ]
+  },
+  "cond_ewt": {
+   "label": "Condenser EWT",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "COND EWT",
+    "COND ENT",
+    "COND ENTERING",
+    "CONDENSER EWT",
+    "CW EWT",
+    "ENTERING CONDENSER WATER"
+   ]
+  },
+  "cond_lwt": {
+   "label": "Condenser LWT",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "COND LWT",
+    "COND LVG",
+    "COND LEAVING",
+    "CONDENSER LWT",
+    "CW LWT",
+    "LEAVING CONDENSER WATER"
+   ]
+  },
+  "cells": {
+   "label": "Cells",
+   "type": "number",
+   "labels": [
+    "CELLS",
+    "CELL",
+    "NO. OF CELLS",
+    "NO OF CELLS",
+    "NUMBER OF CELLS"
+   ],
+   "range": [
+    1,
+    50
+   ]
+  },
+  "design_hwt": {
+   "label": "Design Hot Water Temp",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "HOT WATER TEMP",
+    "HOT WATER",
+    "HWT",
+    "ENTERING WATER TEMP",
+    "ENTERING WATER",
+    "EWT",
+    "INLET WATER TEMP"
+   ]
+  },
+  "design_cwt": {
+   "label": "Design Cold Water Temp",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "COLD WATER TEMP",
+    "COLD WATER",
+    "CWT",
+    "LEAVING WATER TEMP",
+    "LEAVING WATER",
+    "LWT",
+    "OUTLET WATER TEMP"
+   ]
+  },
+  "design_wb": {
+   "label": "Design Wet Bulb",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "WET BULB",
+    "DESIGN WET BULB",
+    "DESIGN WB",
+    "ENTERING WET BULB",
+    "EWB",
+    "WB"
+   ]
+  },
+  "range_temp": {
+   "label": "Range",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "RANGE",
+    "COOLING RANGE"
+   ]
+  },
+  "approach": {
+   "label": "Approach",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "APPROACH",
+    "APPR"
+   ]
+  },
+  "basin_heater": {
+   "label": "Basin Heater",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "KW",
+    "W"
+   ],
+   "labels": [
+    "BASIN HEATER",
+    "BASIN HTR",
+    "BASIN HEATER KW",
+    "SUMP HEATER"
+   ]
+  },
+  "spray_pump_power": {
+   "label": "Spray / Recirc Pump Power",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "HP",
+    "kW"
+   ],
+   "labels": [
+    "SPRAY PUMP HP",
+    "SPRAY PUMP",
+    "PUMP HP",
+    "RECIRC PUMP HP",
+    "PUMP MOTOR HP",
+    "PUMP KW"
+   ]
+  },
+  "boiler_hp": {
+   "label": "Boiler HP",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "BHP",
+    "HP"
+   ],
+   "labels": [
+    "BOILER HP",
+    "BOILER H.P",
+    "BOILER HORSEPOWER",
+    "BHP",
+    "B.H.P",
+    "BOILER HORSE POWER"
+   ],
+   "suffix": [
+    "BHP"
+   ],
+   "range": [
+    1,
+    3000
+   ]
+  },
+  "steam_output": {
+   "label": "Steam Output",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "LB/HR",
+    "LBS/HR",
+    "LBS STEAM/HR",
+    "PPH",
+    "KG/HR",
+    "KG/H"
+   ],
+   "labels": [
+    "STEAM OUTPUT",
+    "STEAM CAPACITY",
+    "STEAM RATING",
+    "LBS/HR",
+    "LB/HR",
+    "LBS STEAM/HR",
+    "EVAPORATION",
+    "STEAMING CAPACITY",
+    "PPH"
+   ],
+   "suffix": [
+    "LB/HR",
+    "LBS/HR",
+    "PPH"
+   ]
+  },
+  "heating_surface": {
+   "label": "Heating Surface",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "SQ FT",
+    "SQ. FT",
+    "FT2",
+    "M2"
+   ],
+   "labels": [
+    "HEATING SURFACE",
+    "HTG SURFACE",
+    "HEATING SURF",
+    "HTG SURF",
+    "SQ FT HEATING SURFACE",
+    "BOILER HEATING SURFACE"
+   ]
+  },
+  "thermal_efficiency": {
+   "label": "Thermal / Combustion Efficiency %",
+   "type": "number",
+   "labels": [
+    "THERMAL EFFICIENCY",
+    "THERMAL EFF",
+    "COMBUSTION EFFICIENCY",
+    "COMBUSTION EFF",
+    "EFFICIENCY",
+    "EFF",
+    "RATED EFFICIENCY"
+   ],
+   "range": [
+    40,
+    100
+   ]
+  },
+  "burner_mfr": {
+   "label": "Burner Manufacturer",
+   "type": "text",
+   "labels": [
+    "BURNER MFG",
+    "BURNER MFR",
+    "BURNER MANUFACTURER",
+    "BURNER MAKE",
+    "BURNER BY"
+   ]
+  },
+  "burner_model": {
+   "label": "Burner Model",
+   "type": "code",
+   "labels": [
+    "BURNER MODEL",
+    "BURNER MOD",
+    "BURNER TYPE",
+    "BURNER NO",
+    "BURNER"
+   ],
+   "require_digit": true
+  },
+  "recovery": {
+   "label": "Recovery Rate",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "GPH",
+    "GAL/HR",
+    "L/HR"
+   ],
+   "labels": [
+    "RECOVERY",
+    "RECOVERY RATE",
+    "RECOVERY GPH",
+    "RECOVERY CAPACITY",
+    "GPH RECOVERY",
+    "GPH"
+   ],
+   "suffix": [
+    "GPH"
+   ]
+  },
+  "first_hour": {
+   "label": "First Hour Rating",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "GAL",
+    "GALS",
+    "GALLONS",
+    "L"
+   ],
+   "labels": [
+    "FIRST HOUR RATING",
+    "FIRST HOUR",
+    "FHR",
+    "FIRST-HOUR RATING"
+   ]
+  },
+  "uef": {
+   "label": "UEF / EF",
+   "type": "number",
+   "labels": [
+    "UEF",
+    "UNIFORM ENERGY FACTOR",
+    "ENERGY FACTOR",
+    "EF"
+   ],
+   "range": [
+    0.3,
+    5
+   ]
+  },
+  "draw_pattern": {
+   "label": "Draw Pattern",
+   "type": "text",
+   "labels": [
+    "DRAW PATTERN",
+    "USAGE BIN",
+    "BIN"
+   ],
+   "enum": [
+    "VERY SMALL",
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+   ]
+  },
+  "lamp_type": {
+   "label": "Lamp / Source Type",
+   "type": "text",
+   "labels": [
+    "LAMP TYPE",
+    "LAMP",
+    "LAMPS",
+    "USE LAMP",
+    "USE ONLY",
+    "LIGHT SOURCE",
+    "SOURCE",
+    "FOR USE WITH LAMP"
+   ],
+   "enum": [
+    "LED",
+    "T8",
+    "T5HO",
+    "T5",
+    "T12HO",
+    "T12",
+    "CFL",
+    "METAL HALIDE",
+    "PULSE START",
+    "MH",
+    "HPS",
+    "HIGH PRESSURE SODIUM",
+    "MERCURY VAPOR",
+    "HALOGEN",
+    "INCANDESCENT",
+    "INDUCTION",
+    "F32T8",
+    "F28T5",
+    "F54T5HO",
+    "F96T12",
+    "F40T12",
+    "F96T8"
+   ],
+   "search": true
+  },
+  "lamp_wattage": {
+   "label": "Lamp Wattage",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "W",
+    "WATTS"
+   ],
+   "labels": [
+    "LAMP WATTS",
+    "LAMP WATTAGE",
+    "LAMP W",
+    "MAX LAMP WATTAGE",
+    "MAX LAMP WATTS",
+    "MAX WATTS",
+    "WATTS MAX",
+    "MAX WATTAGE",
+    "MAXIMUM WATTAGE",
+    "RATED LAMP WATTS"
+   ]
+  },
+  "lamps_per_fixture": {
+   "label": "Lamps per Fixture",
+   "type": "number",
+   "labels": [
+    "NO. OF LAMPS",
+    "NO OF LAMPS",
+    "NUMBER OF LAMPS",
+    "QTY LAMPS",
+    "LAMP QTY",
+    "# LAMPS",
+    "# OF LAMPS"
+   ],
+   "range": [
+    1,
+    24
+   ]
+  },
+  "input_watts": {
+   "label": "Input / Fixture Watts",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "W",
+    "WATTS",
+    "KW"
+   ],
+   "labels": [
+    "INPUT WATTS",
+    "INPUT WATTAGE",
+    "INPUT POWER",
+    "SYSTEM WATTS",
+    "FIXTURE WATTS",
+    "FIXTURE WATTAGE",
+    "TOTAL WATTS",
+    "WATTAGE",
+    "WATTS",
+    "POWER",
+    "RATED POWER",
+    "LOAD"
+   ],
+   "suffix": [
+    "W",
+    "WATTS"
+   ],
+   "range": [
+    0.1,
+    5000
+   ]
+  },
+  "lumens": {
+   "label": "Lumens",
+   "type": "number",
+   "labels": [
+    "LUMENS",
+    "LUMEN",
+    "LM",
+    "LUMEN OUTPUT",
+    "DELIVERED LUMENS",
+    "INITIAL LUMENS",
+    "LIGHT OUTPUT"
+   ],
+   "suffix": [
+    "LM",
+    "LUMENS"
+   ],
+   "range": [
+    10,
+    500000
+   ]
+  },
+  "cct": {
+   "label": "Color Temp (CCT)",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "K"
+   ],
+   "labels": [
+    "CCT",
+    "COLOR TEMP",
+    "COLOR TEMPERATURE",
+    "KELVIN"
+   ],
+   "suffix": [
+    "K"
+   ],
+   "range": [
+    1500,
+    10000
+   ]
+  },
+  "cri": {
+   "label": "CRI",
+   "type": "number",
+   "labels": [
+    "CRI",
+    "RA",
+    "COLOR RENDERING INDEX"
+   ],
+   "range": [
+    40,
+    100
+   ]
+  },
+  "efficacy": {
+   "label": "Efficacy",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "LM/W",
+    "LPW"
+   ],
+   "labels": [
+    "EFFICACY",
+    "LM/W",
+    "LPW",
+    "LUMENS PER WATT"
+   ],
+   "suffix": [
+    "LM/W",
+    "LPW"
+   ],
+   "range": [
+    5,
+    300
+   ]
+  },
+  "ballast_mfr": {
+   "label": "Ballast / Driver Mfr",
+   "type": "text",
+   "labels": [
+    "BALLAST MFR",
+    "BALLAST MFG",
+    "DRIVER MFR",
+    "DRIVER MFG",
+    "BALLAST MANUFACTURER",
+    "DRIVER MANUFACTURER"
+   ]
+  },
+  "ballast_model": {
+   "label": "Ballast / Driver Model",
+   "type": "code",
+   "labels": [
+    "BALLAST MODEL",
+    "BALLAST CAT NO",
+    "BALLAST CAT",
+    "BALLAST NO",
+    "BALLAST",
+    "DRIVER MODEL",
+    "DRIVER CAT NO",
+    "DRIVER CAT",
+    "DRIVER NO",
+    "DRIVER"
+   ],
+   "require_digit": true
+  },
+  "ballast_type": {
+   "label": "Ballast / Driver Type",
+   "type": "text",
+   "labels": [
+    "BALLAST TYPE",
+    "DRIVER TYPE",
+    "STARTING METHOD",
+    "START METHOD",
+    "STARTING"
+   ],
+   "enum": [
+    "ELECTRONIC",
+    "MAGNETIC",
+    "INSTANT START",
+    "PROGRAMMED START",
+    "PROGRAM START",
+    "RAPID START",
+    "CONSTANT CURRENT",
+    "CONSTANT VOLTAGE"
+   ],
+   "search": true
+  },
+  "ballast_factor": {
+   "label": "Ballast Factor",
+   "type": "number",
+   "labels": [
+    "BALLAST FACTOR",
+    "BF",
+    "B.F",
+    "BALLAST FACT"
+   ],
+   "range": [
+    0.3,
+    1.5
+   ]
+  },
+  "thd": {
+   "label": "THD %",
+   "type": "number",
+   "labels": [
+    "THD",
+    "ATHD",
+    "% THD",
+    "I THD",
+    "TOTAL HARMONIC DISTORTION"
+   ],
+   "range": [
+    0,
+    100
+   ]
+  },
+  "dimming": {
+   "label": "Dimming",
+   "type": "text",
+   "labels": [
+    "DIMMING",
+    "DIMMING TYPE",
+    "DIM",
+    "CONTROL INPUT"
+   ],
+   "enum": [
+    "0-10V",
+    "0-10 V",
+    "DALI",
+    "TRIAC",
+    "ELV",
+    "PHASE",
+    "NON-DIMMING",
+    "NON DIMMING",
+    "DIMMABLE",
+    "STEP DIMMING"
+   ],
+   "search": true
+  },
+  "lamp_base": {
+   "label": "Lamp Base",
+   "type": "text",
+   "labels": [
+    "BASE",
+    "LAMP BASE",
+    "SOCKET",
+    "BASE TYPE"
+   ],
+   "enum": [
+    "E26",
+    "E27",
+    "E39",
+    "E40",
+    "MOGUL",
+    "MEDIUM BASE",
+    "G13",
+    "G5",
+    "GU24",
+    "GU10",
+    "FA8",
+    "R17D",
+    "2G11",
+    "G24Q",
+    "GX24Q"
+   ]
+  },
+  "location_rating": {
+   "label": "Location Rating",
+   "type": "text",
+   "labels": [
+    "SUITABLE FOR",
+    "LOCATION"
+   ],
+   "enum": [
+    "WET LOCATION",
+    "WET LOCATIONS",
+    "DAMP LOCATION",
+    "DAMP LOCATIONS",
+    "DRY LOCATION",
+    "DRY LOCATIONS"
+   ],
+   "search": true
+  },
+  "capacity": {
+   "label": "Capacity / Rating",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "HP",
+    "kW",
+    "KVA",
+    "TONS",
+    "BTUH",
+    "MBH",
+    "GPM",
+    "CFM",
+    "SCFM",
+    "LB/HR",
+    "GAL",
+    "W",
+    "A"
+   ],
+   "labels": [
+    "CAPACITY",
+    "CAP",
+    "RATED CAPACITY",
+    "RATING",
+    "RATED",
+    "SIZE",
+    "NOMINAL"
+   ],
+   "hint": "Primary capacity rating if not covered by another field"
+  },
+  "temperature": {
+   "label": "Rated Temperature",
+   "type": "number",
+   "unit": true,
+   "units": [
+    "°F",
+    "F",
+    "°C",
+    "C"
+   ],
+   "labels": [
+    "TEMP",
+    "TEMPERATURE",
+    "RATED TEMP",
+    "OPERATING TEMP",
+    "DESIGN TEMPERATURE"
+   ]
+  },
+  "belt": {
+   "label": "Belt Size",
+   "type": "code",
+   "labels": [
+    "BELT",
+    "BELT #",
+    "BELT NO",
+    "BELT SIZE",
+    "BELTS",
+    "BELT NUMBER"
+   ],
+   "hint": "Belt size/part number printed on the plate",
+   "require_digit": true
+  },
+  "equipment_tag": {
+   "label": "Equipment Tag",
+   "type": "code",
+   "labels": [
+    "TAG",
+    "TAG NO",
+    "TAG #",
+    "UNIT TAG",
+    "TAGGING",
+    "EQUIP TAG",
+    "EQUIPMENT TAG",
+    "UNIT DESIGNATION"
+   ],
+   "hint": "Tag/designation printed on the plate (e.g. AHU-17, RTU-3)",
+   "require_digit": true
+  },
+  "filters": {
+   "label": "Filters",
+   "type": "text",
+   "labels": [
+    "FILTERS",
+    "FILTER SIZE",
+    "FILTER SIZES",
+    "FILTER QTY/SIZE"
+   ],
+   "hint": "Filter sizes/quantities printed on the plate"
+  }
+ },
+ "schemas": {
+  "motors": {
+   "title": "Motors",
+   "match": [
+    "motor",
+    "motors",
+    "drive motor"
+   ],
+   "fields": [
+    "power",
+    "rpm",
+    "volts",
+    "fla",
+    "sf_amps",
+    "phase",
+    "hz",
+    "frame",
+    "enclosure",
+    "efficiency_nominal",
+    "efficiency_guaranteed",
+    "efficiency_class",
+    "power_factor",
+    "service_factor",
+    "insulation_class",
+    "nema_design",
+    "kva_code",
+    "duty",
+    "ambient",
+    "temp_rise",
+    "poles",
+    "bearing_de",
+    "bearing_ode",
+    "inverter_duty",
+    "thermal_protection",
+    "max_kvar",
+    "shaft_dia",
+    "connection",
+    "altitude",
+    "ip_rating",
+    "weight",
+    "listings"
+   ]
+  },
+  "pumps": {
+   "title": "Pumps",
+   "match": [
+    "pump",
+    "pumps",
+    "booster",
+    "circulator"
+   ],
+   "fields": [
+    "flow",
+    "head",
+    "rpm",
+    "power",
+    "impeller_dia",
+    "impeller_max",
+    "pump_size",
+    "stages",
+    "pump_efficiency",
+    "npshr",
+    "mawp",
+    "max_temp",
+    "specific_gravity",
+    "liquid",
+    "material",
+    "seal",
+    "rotation",
+    "volts",
+    "fla",
+    "phase",
+    "hz",
+    "frame",
+    "weight",
+    "listings"
+   ]
+  },
+  "compressed_air": {
+   "title": "Compressed Air",
+   "match": [
+    "compressed air",
+    "air compressor",
+    "compressor",
+    "compressors",
+    "air dryer",
+    "dryer",
+    "receiver",
+    "air tank"
+   ],
+   "fields": [
+    "power",
+    "pressure_rated",
+    "pressure_max",
+    "flow",
+    "specific_power",
+    "rpm",
+    "stages",
+    "control_type",
+    "cooling_type",
+    "lubrication",
+    "volts",
+    "fla",
+    "sf_amps",
+    "phase",
+    "hz",
+    "fan_power",
+    "fan_fla",
+    "kw_input",
+    "refrigerant",
+    "refrigerant_charge",
+    "dew_point",
+    "inlet_temp",
+    "tank_volume",
+    "mawp",
+    "max_temp",
+    "mdmt",
+    "national_board",
+    "asme_stamp",
+    "relief_valve",
+    "mca",
+    "mocp",
+    "sccr",
+    "control_voltage",
+    "weight",
+    "listings"
+   ],
+   "extra_labels": {
+    "power": [
+     "RATING",
+     "CAPACIDAD NOMINAL",
+     "CALIBRE",
+     "RATED POWER"
+    ],
+    "rpm": [
+     "PUMP SPEED",
+     "VELOCIDAD DE BOMBEO",
+     "VITESSE DE POMPE"
+    ],
+    "tank_volume": [
+     "CAPACIDAD DEL TANQUE",
+     "CAPACITE DE RESERVOIR"
+    ]
+   }
+  },
+  "hvac": {
+   "title": "HVAC",
+   "match": [
+    "hvac",
+    "rtu",
+    "rooftop",
+    "roof top",
+    "air handler",
+    "ahu",
+    "heat pump",
+    "split system",
+    "condensing unit",
+    "package unit",
+    "packaged unit",
+    "furnace",
+    "mini split",
+    "a/c",
+    "air conditioner",
+    "make up air",
+    "mau",
+    "doas",
+    "fan coil",
+    "unit heater",
+    "ptac"
+   ],
+   "fields": [
+    "cooling_capacity",
+    "heating_input",
+    "heating_output",
+    "heat_kw",
+    "seer",
+    "seer2",
+    "eer",
+    "ieer",
+    "hspf",
+    "cop",
+    "afue",
+    "thermal_efficiency",
+    "refrigerant",
+    "refrigerant_charge",
+    "volts",
+    "phase",
+    "hz",
+    "mca",
+    "mocp",
+    "comp_qty",
+    "rla",
+    "lra",
+    "fan_power",
+    "fan_fla",
+    "blower_power",
+    "blower_fla",
+    "airflow",
+    "gas_type",
+    "gas_pressure_min",
+    "gas_pressure_max",
+    "manifold_pressure",
+    "temp_rise",
+    "max_outlet_temp",
+    "design_pressure_high",
+    "design_pressure_low",
+    "sccr",
+    "control_voltage",
+    "belt",
+    "filters",
+    "weight",
+    "listings"
+   ],
+   "extra_labels": {
+    "cooling_capacity": [
+     "NOMINAL TONS"
+    ]
+   }
+  },
+  "chiller": {
+   "title": "Chiller",
+   "match": [
+    "chiller",
+    "chillers"
+   ],
+   "fields": [
+    "cooling_capacity",
+    "kw_input",
+    "efficiency_kw_ton",
+    "iplv",
+    "eer",
+    "cop",
+    "refrigerant",
+    "refrigerant_charge",
+    "volts",
+    "phase",
+    "hz",
+    "mca",
+    "mocp",
+    "comp_qty",
+    "rla",
+    "lra",
+    "fan_power",
+    "fan_fla",
+    "evap_flow",
+    "evap_pd",
+    "evap_ewt",
+    "evap_lwt",
+    "cond_flow",
+    "cond_pd",
+    "cond_ewt",
+    "cond_lwt",
+    "design_pressure_high",
+    "design_pressure_low",
+    "mawp",
+    "sccr",
+    "control_voltage",
+    "weight",
+    "listings"
+   ]
+  },
+  "cooling_tower": {
+   "title": "Cooling Tower",
+   "match": [
+    "cooling tower",
+    "cooling towers",
+    "fluid cooler",
+    "evaporative condenser",
+    "closed circuit cooler",
+    "tower"
+   ],
+   "fields": [
+    "cooling_capacity",
+    "flow",
+    "fan_power",
+    "fan_rpm",
+    "fan_diameter",
+    "cells",
+    "design_hwt",
+    "design_cwt",
+    "design_wb",
+    "range_temp",
+    "approach",
+    "basin_heater",
+    "spray_pump_power",
+    "volts",
+    "fla",
+    "phase",
+    "hz",
+    "rpm",
+    "belt",
+    "weight",
+    "listings"
+   ]
+  },
+  "steam": {
+   "title": "Steam",
+   "match": [
+    "steam",
+    "boiler",
+    "boilers"
+   ],
+   "fields": [
+    "gas_type",
+    "heating_input",
+    "heating_output",
+    "boiler_hp",
+    "steam_output",
+    "heating_surface",
+    "mawp",
+    "max_temp",
+    "thermal_efficiency",
+    "afue",
+    "burner_mfr",
+    "burner_model",
+    "gas_pressure_min",
+    "gas_pressure_max",
+    "manifold_pressure",
+    "relief_valve",
+    "tank_volume",
+    "national_board",
+    "asme_stamp",
+    "blower_power",
+    "blower_fla",
+    "volts",
+    "fla",
+    "phase",
+    "hz",
+    "control_voltage",
+    "weight",
+    "listings"
+   ]
+  },
+  "water": {
+   "title": "Water",
+   "match": [
+    "water heater",
+    "water heaters",
+    "hot water",
+    "domestic water",
+    "dhw",
+    "water"
+   ],
+   "fields": [
+    "gas_type",
+    "heating_input",
+    "heat_kw",
+    "element_upper",
+    "element_lower",
+    "tank_volume",
+    "recovery",
+    "first_hour",
+    "uef",
+    "thermal_efficiency",
+    "draw_pattern",
+    "mawp",
+    "test_pressure",
+    "max_temp",
+    "gas_pressure_min",
+    "gas_pressure_max",
+    "manifold_pressure",
+    "venting",
+    "flow",
+    "power",
+    "volts",
+    "fla",
+    "phase",
+    "hz",
+    "weight",
+    "listings"
+   ]
+  },
+  "lighting": {
+   "title": "Lighting",
+   "match": [
+    "lighting",
+    "lights",
+    "light",
+    "fixture",
+    "fixtures",
+    "luminaire",
+    "ballast",
+    "lamp"
+   ],
+   "fields": [
+    "lamp_type",
+    "lamp_wattage",
+    "lamps_per_fixture",
+    "input_watts",
+    "lumens",
+    "cct",
+    "cri",
+    "efficacy",
+    "ballast_mfr",
+    "ballast_model",
+    "ballast_type",
+    "ballast_factor",
+    "volts",
+    "fla",
+    "hz",
+    "power_factor",
+    "thd",
+    "dimming",
+    "lamp_base",
+    "ambient",
+    "location_rating",
+    "ip_rating",
+    "listings"
+   ]
+  },
+  "general": {
+   "title": "General",
+   "match": [],
+   "fields": [
+    "power",
+    "capacity",
+    "flow",
+    "pressure_rated",
+    "mawp",
+    "temperature",
+    "max_temp",
+    "rpm",
+    "volts",
+    "fla",
+    "phase",
+    "hz",
+    "kw_input",
+    "kva",
+    "mca",
+    "mocp",
+    "refrigerant",
+    "refrigerant_charge",
+    "gas_type",
+    "heating_input",
+    "frame",
+    "enclosure",
+    "sccr",
+    "control_voltage",
+    "belt",
+    "weight",
+    "listings"
+   ]
+  }
+ },
+ "schema_match_order": [
+  "cooling_tower",
+  "chiller",
+  "pumps",
+  "compressed_air",
+  "steam",
+  "lighting",
+  "hvac",
+  "motors",
+  "water"
+ ],
+ "manufacturers": [
+  "ABB",
+  "Baldor|BALDOR|BALDOR RELIANCE",
+  "WEG",
+  "Marathon|MARATHON ELECTRIC|WAUSAU WISCONSIN",
+  "Toshiba",
+  "Siemens",
+  "US Motors|U.S. MOTORS|U S MOTORS|NIDEC|NIDEC MOTOR",
+  "Leeson",
+  "Lincoln Motors|LINCOLN ELECTRIC",
+  "TECO-Westinghouse|TECO|TECO WESTINGHOUSE",
+  "Westinghouse",
+  "GE|GENERAL ELECTRIC",
+  "Reliance|RELIANCE ELECTRIC",
+  "Emerson",
+  "Century|A.O. SMITH CENTURY",
+  "Regal|REGAL BELOIT|REGAL REXNORD",
+  "Hyundai",
+  "Brook Crompton",
+  "Sterling",
+  "Lafert",
+  "Franklin Electric|FRANKLIN",
+  "Hitachi",
+  "Mitsubishi|MITSUBISHI ELECTRIC",
+  "Yaskawa",
+  "Danfoss",
+  "Allen-Bradley|ALLEN BRADLEY|ROCKWELL",
+  "Eaton|CUTLER-HAMMER|CUTLER HAMMER",
+  "Square D|SQUARE-D|SCHNEIDER",
+  "Schneider Electric",
+  "Dayton",
+  "Fasco",
+  "Genteq",
+  "Magnetek",
+  "SEW-Eurodrive|SEW EURODRIVE|SEW",
+  "Grundfos",
+  "Goulds|GOULDS PUMPS|XYLEM",
+  "Bell & Gossett|BELL AND GOSSETT|B&G|MORTON GROVE",
+  "Taco",
+  "Armstrong",
+  "Peerless|PEERLESS PUMP",
+  "Aurora|AURORA PUMP",
+  "Paco|PACO PUMPS",
+  "Patterson|PATTERSON PUMP",
+  "Flowserve",
+  "Wilo",
+  "KSB",
+  "Gorman-Rupp|GORMAN RUPP",
+  "Crane Pumps",
+  "Sulzer",
+  "Berkeley",
+  "Pentair",
+  "Fairbanks Morse|FAIRBANKS NIJHUIS",
+  "Cornell|CORNELL PUMP",
+  "Viking|VIKING PUMP",
+  "Roper",
+  "Weinman",
+  "Scot|SCOT PUMP",
+  "Thrush",
+  "Burks",
+  "Sta-Rite|STA RITE",
+  "MTH|MTH PUMPS",
+  "Ingersoll Rand|INGERSOLL-RAND|INGERSOLL",
+  "Atlas Copco",
+  "Sullair",
+  "Quincy|QUINCY COMPRESSOR",
+  "Kaeser",
+  "Gardner Denver|GARDNER-DENVER",
+  "Curtis|CURTIS-TOLEDO",
+  "Champion|CHAMPION COMPRESSORS",
+  "Sullivan-Palatek|SULLIVAN PALATEK",
+  "CompAir",
+  "Boge",
+  "Elgi",
+  "Mattei",
+  "Hitachi Air",
+  "FS-Curtis|FS CURTIS",
+  "Rolair",
+  "Saylor-Beall|SAYLOR BEALL",
+  "Hankison",
+  "Zeks",
+  "Van Air|VAN AIR",
+  "Pneumatech",
+  "SPX Flow|SPX",
+  "Powerex",
+  "Puma",
+  "Eaton Compressor",
+  "Campbell Hausfeld|CAMPBELL HAUSFELD",
+  "Manchester Tank",
+  "Samuel Pressure Vessel",
+  "Silvan",
+  "Carrier|CARRIER CORPORATION",
+  "Trane|THE TRANE COMPANY",
+  "Lennox",
+  "York",
+  "Daikin",
+  "Daikin Applied",
+  "McQuay",
+  "Johnson Controls|JCI",
+  "Rheem",
+  "Ruud",
+  "Goodman",
+  "Amana",
+  "AAON",
+  "Bryant",
+  "Payne",
+  "Heil",
+  "Tempstar",
+  "Comfortmaker",
+  "ICP|INTERNATIONAL COMFORT PRODUCTS",
+  "Nordyne",
+  "Nortek",
+  "Mitsubishi Electric",
+  "Fujitsu",
+  "LG",
+  "Samsung",
+  "Gree",
+  "Friedrich",
+  "American Standard",
+  "Coleman",
+  "Luxaire",
+  "Frigidaire",
+  "Modine",
+  "Reznor",
+  "Sterling HVAC",
+  "Captive-Aire|CAPTIVEAIRE",
+  "Greenheck",
+  "Loren Cook|LOREN COOK",
+  "Twin City Fan|TWIN CITY",
+  "Bard",
+  "Marvair",
+  "Weatherking",
+  "Climatemaster|CLIMATEMASTER",
+  "Florida Heat Pump",
+  "Addison",
+  "Engineered Air|ENGA",
+  "Munters",
+  "Desert Aire|DESERT AIRE",
+  "Copeland",
+  "Bristol",
+  "Tecumseh",
+  "Danfoss Turbocor|TURBOCOR",
+  "Bitzer",
+  "Smardt",
+  "Multistack",
+  "Dunham-Bush|DUNHAM BUSH",
+  "Thermo King",
+  "Heatcraft",
+  "Kysor",
+  "Hussmann",
+  "Hill Phoenix|HILLPHOENIX",
+  "Kolpak",
+  "Bohn",
+  "Larkin",
+  "KeepRite",
+  "Baltimore Aircoil|BAC|BALTIMORE AIRCOIL COMPANY|B.A.C.",
+  "Marley|SPX COOLING|SPX MARLEY",
+  "Evapco",
+  "Tower Tech",
+  "Delta Cooling|DELTA COOLING TOWERS",
+  "Cooling Tower Systems",
+  "Ceramic Cooling Tower",
+  "Amcot",
+  "Liang Chi",
+  "Brentwood",
+  "Recold",
+  "Frigel",
+  "Thermal Care",
+  "Cleaver-Brooks|CLEAVER BROOKS",
+  "Fulton",
+  "Miura",
+  "Lochinvar",
+  "Burnham",
+  "Weil-McLain|WEIL MCLAIN",
+  "Raypak",
+  "Hurst",
+  "Superior Boiler",
+  "Johnston Boiler",
+  "Bryan|BRYAN STEAM",
+  "Parker Boiler|PARKER BOILER CO",
+  "Clayton",
+  "Vapor Power",
+  "Rite Engineering",
+  "Thermal Solutions",
+  "Viessmann",
+  "Aerco",
+  "Patterson-Kelley|PATTERSON KELLEY",
+  "Smith Cast Iron",
+  "Buderus",
+  "Power Flame|POWERFLAME",
+  "Webster",
+  "Riello",
+  "Maxon",
+  "Eclipse",
+  "Honeywell",
+  "Babcock & Wilcox|BABCOCK",
+  "Victory Energy",
+  "Rentech",
+  "Precision Boilers",
+  "A.O. Smith|AO SMITH|A. O. SMITH",
+  "Bradford White|BRADFORD-WHITE",
+  "State Water Heaters",
+  "American Water Heater",
+  "Rinnai",
+  "Navien",
+  "Noritz",
+  "Takagi",
+  "PVI",
+  "Hubbell Water Heaters",
+  "Lochinvar Water",
+  "Eemax",
+  "Stiebel Eltron|STIEBEL",
+  "Chronomite",
+  "Bosch",
+  "Whirlpool",
+  "GE Appliances",
+  "Richmond",
+  "Reliance Water Heaters",
+  "Lithonia|LITHONIA LIGHTING|ACUITY",
+  "Acuity Brands",
+  "Philips|SIGNIFY",
+  "Philips Advance|ADVANCE|PHILIPS ADVANCE",
+  "Osram|SYLVANIA|OSRAM SYLVANIA",
+  "Sylvania",
+  "Cooper Lighting|COOPER LIGHTING SOLUTIONS",
+  "Hubbell Lighting|HUBBELL",
+  "Cree",
+  "RAB|RAB LIGHTING",
+  "Holophane",
+  "Columbia Lighting",
+  "Day-Brite|DAY BRITE",
+  "Metalux",
+  "Halo",
+  "Eaton Lighting",
+  "Universal Lighting|UNIVERSAL LIGHTING TECHNOLOGIES",
+  "Fulham",
+  "Keystone",
+  "EiKO",
+  "Satco",
+  "Venture Lighting|VENTURE",
+  "Current Lighting",
+  "Evolve",
+  "LSI",
+  "Maxlite",
+  "TCP",
+  "Lumark",
+  "Genlyte",
+  "Thomas & Betts|THOMAS AND BETTS",
+  "Hadco",
+  "Dialight",
+  "Appleton",
+  "Killark",
+  "Crouse-Hinds|CROUSE HINDS",
+  "Orion",
+  "Larson Electronics"
+ ]
+}

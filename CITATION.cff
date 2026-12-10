@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "EnergyScan"
+abstract: >-
+  EnergyScan is a mobile-friendly web app that reads industrial equipment
+  nameplates from photos and builds an equipment list for plant and energy
+  managers. Photos and results are stored in the user's Google Drive, shared
+  with teammates, and exported as Excel or CSV equipment lists.
+authors:
+  - given-names: Caleb
+    family-names: McDougal
+    affiliation: "Texas A&M University"
+version: 0.1.0
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/caleb-mcdougal-tamu/Energy-Scan"
+keywords:
+  - energy assessment
+  - equipment nameplate
+  - equipment inventory
+  - OCR
+  - Google Drive
+  - web app
